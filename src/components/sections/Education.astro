@@ -55,7 +55,7 @@ const certificates = [
       const years = `${startYear} - ${endYear}`;
 
       return (
-        <div class="flex items-baseline">
+        <li class="flex items-baseline">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -90,7 +90,7 @@ const certificates = [
               {years}
             </time>
           </div>
-        </div>
+        </li>
       );
     })}
   </ul>
@@ -102,7 +102,7 @@ const certificates = [
         {certificates.map(({ name, date, issuer }) => {
           const certificateYear = new Date(date).getFullYear();
           return (
-            <div class="flex items-baseline">
+            <li class="flex items-baseline">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -129,7 +129,7 @@ const certificates = [
                   {certificateYear}
                 </time>
               </div>
-            </div>
+            </li>
           );
         })}
       </ul>
