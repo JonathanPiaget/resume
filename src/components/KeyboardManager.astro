@@ -162,9 +162,20 @@ const profilesInfo = profiles.map(({ network, url }) => {
     ...data,
   ]);
 
+  let opener: Element | null = null;
+  window.addEventListener("hotkeypad:open", () => {
+    opener ??= document.activeElement;
+  });
+  window.addEventListener("hotkeypad:close", () => {
+    if (opener instanceof HTMLElement) opener.focus();
+    opener = null;
+  });
+
   const footerButtons = document.querySelectorAll(".footer-button");
   footerButtons.forEach((button) => {
     button.addEventListener("click", () => {
+      // Safari does not focus a button on click
+      opener = button;
       let event = new KeyboardEvent("keydown", {
         key: "K",
         code: "KeyK",

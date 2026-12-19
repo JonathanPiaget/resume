@@ -83,3 +83,14 @@ test("each shortcut key of the command palette fits in its box", async ({
     );
   expect(overflowingKeys).toEqual([]);
 });
+
+test("closing the command palette returns focus to its button", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const paletteButton = page.getByRole("button", { name: /command palette/i });
+  await paletteButton.click();
+  await expect(page.getByRole("textbox")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(paletteButton).toBeFocused();
+});
