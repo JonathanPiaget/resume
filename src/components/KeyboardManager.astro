@@ -264,4 +264,8 @@ const profilesInfo = profiles.map(({ network, url }) => {
   #hotkeypad :global(li[data-hotkey] div span) {
     width: max-content;
   }
+  #hotkeypad :global(li[data-hotkey] p),
+  #hotkeypad :global([data-section] h4) {
+    text-transform: none;
+  }
 </style>
