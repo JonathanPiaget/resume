@@ -14,6 +14,8 @@ const paper = {
   affiliation:
     "University of Applied Sciences and Arts Western Switzerland (HES-SO)",
   date: "August 22, 2026",
+  scholarDate: "2026/08/22",
+  conference: "Americas Conference on Information Systems (AMCIS)",
   abstract:
     "This study investigates the LLM-as-a-Judge paradigm as a critical Information System (IS) whose reliability and neutrality determine organizational adoption. Using dictionary definition evaluation as a methodologically neutral testbed, we conduct 8,000 blind pairwise comparisons between definitions from five established English dictionaries and four large language models, judged by the same four LLMs. Our results reveal a pronounced position bias (Definition A preferred 65.7% of the time), a massive self-preference bias (up to +73.3 percentage points when a model judges its own output), and moderate inter-judge agreement (Fleiss' kappa = 0.357). Lexical diversity analysis shows that LLM-generated definitions are shorter yet lexically comparable to human dictionaries. These structural biases constitute barriers to trust and adoption. Explicit bias measurement, diversified blind evaluation pipelines, and human-calibrated assessment are essential for reliable deployment of LLM-as-a-Judge systems in organizational contexts.",
   keywords: [
@@ -58,6 +60,18 @@ const links = [
 ---
 
 <Layout title={`${paper.title} - AMCIS 2026`} description={paper.summary}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={paper.title} />
+    {paper.authors.split(", ").map((author) => (
+      <meta name="citation_author" content={author} />
+    ))}
+    <meta name="citation_publication_date" content={paper.scholarDate} />
+    <meta name="citation_conference_title" content={paper.conference} />
+    <meta
+      name="citation_pdf_url"
+      content={new URL("/amcis/paper.pdf", Astro.site)}
+    />
+  </Fragment>
   <main class="mx-auto max-w-3xl space-y-10 p-8 text-skin-base md:p-16">
     <header>
       <p class="mb-2 font-mono text-xs uppercase tracking-widest text-skin-hue">

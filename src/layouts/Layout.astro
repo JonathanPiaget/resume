@@ -182,6 +182,7 @@ const jsonLd = JSON.stringify({
         data-do-not-track="true"
       ></script>
     )}
+    <slot name="head" />
   </head>
   <body data-theme={theme} class="relative bg-skin-fill font-sans">
     <div class="absolute top-0 -z-10 h-full w-full print:hidden">
