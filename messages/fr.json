@@ -114,5 +114,10 @@
   "press_cmd_k_after": "pour ouvrir la palette de commandes.",
   "not_found_title": "Page introuvable",
   "not_found_text": "Cette page n'existe pas ou a été déplacée.",
-  "not_found_home": "← CV complet"
+  "not_found_home": "← CV complet",
+  "toggle_dark_mode": "Activer ou désactiver le thème sombre",
+  "select_color_theme": "Choisir la couleur du thème",
+  "select_language": "Choisir la langue",
+  "open_command_palette": "Ouvrir la palette de commandes",
+  "view_repository": "Voir le dépôt {name} sur {host}"
 }

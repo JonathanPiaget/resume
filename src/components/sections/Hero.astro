@@ -23,8 +23,8 @@ const { name, profiles, email } = basics;
         {email && (
           <a
             href={`mailto:${email}`}
-            title={`Send email to me`}
-            aria-label="Send email to me"
+            title={m.send_email()}
+            aria-label={m.send_email()}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -40,8 +40,8 @@ const { name, profiles, email } = basics;
           return (
             <a
               href={url}
-              title={`Visit ${name}'s profile on ${network}`}
-              aria-label={`Visit ${name}'s profile on ${network}`}
+              title={m.visit_network({ network })}
+              aria-label={m.visit_network({ network })}
               target="_blank"
               class="print:hidden"
               rel="noopener noreferrer"
@@ -52,7 +52,7 @@ const { name, profiles, email } = basics;
         })}
         <button
           class="footer-button max-sm:hidden group flex h-8 w-9 cursor-pointer items-center justify-center rounded-md text-skin-hue hover:bg-skin-button-accent hover:text-skin-inverted print:hidden [&>span]:hover:text-skin-inverted"
-          aria-label="Open command palette"
+          aria-label={m.open_command_palette()}
         >
           <Icon name="ri:command-fill" class="h-5 w-5" />
         </button>

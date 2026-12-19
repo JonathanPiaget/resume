@@ -114,5 +114,10 @@
   "press_cmd_k_after": "to open the command palette.",
   "not_found_title": "Page not found",
   "not_found_text": "This page does not exist or has moved.",
-  "not_found_home": "← Full CV"
+  "not_found_home": "← Full CV",
+  "toggle_dark_mode": "Toggle dark mode",
+  "select_color_theme": "Select color theme",
+  "select_language": "Select language",
+  "open_command_palette": "Open command palette",
+  "view_repository": "View {name} repository on {host}"
 }

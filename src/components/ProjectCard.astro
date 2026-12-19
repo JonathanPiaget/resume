@@ -15,6 +15,12 @@ interface Props {
 
 const { project } = Astro.props;
 const { url, description, highlights, name, isActive, git } = project;
+const repositoryLabel =
+  git &&
+  m.view_repository({
+    name,
+    host: git.startsWith("https://gitlab") ? "GitLab" : "GitHub",
+  });
 ---
 
 <div
@@ -48,8 +54,8 @@ const { url, description, highlights, name, isActive, git } = project;
     {git && (
       <a
         href={git}
-        title={`View ${name} repository on ${git.startsWith("https://gitlab") ? "GitLab" : "GitHub"}`}
-        aria-label={`View ${name} repository on ${git.startsWith("https://gitlab") ? "GitLab" : "GitHub"}`}
+        title={repositoryLabel}
+        aria-label={repositoryLabel}
         target="_blank"
         rel="noopener"
         class="opacity-75 transition duration-100 hover:scale-125 hover:opacity-100"

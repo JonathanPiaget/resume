@@ -12,7 +12,7 @@ const currentLang = getLocale();
     <button
       id="themeSwitch"
       class="group/switch cursor-pointer"
-      aria-label="Toggle dark mode"
+      aria-label={m.toggle_dark_mode()}
     >
       <i class="flex items-center gap-1 text-sm font-medium leading-6 text-skin-base transition-transform ease-in-out group-hover/switch:rotate-45">
         <Icon
@@ -25,7 +25,7 @@ const currentLang = getLocale();
       </i>
     </button>
     <label for="themeSelect" class="sr-only">
-      Select color theme
+      {m.select_color_theme()}
     </label>
     <select
       id="themeSelect"
@@ -43,7 +43,7 @@ const currentLang = getLocale();
   <!-- LANGUAGE SELECTOR BLOCK -->
   <div class="group/lang ml-2 flex cursor-pointer items-center gap-2 rounded-md bg-transparent">
     <label for="langSelect" class="sr-only">
-      Select language
+      {m.select_language()}
     </label>
     <select
       id="langSelect"
