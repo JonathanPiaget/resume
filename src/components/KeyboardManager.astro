@@ -249,4 +249,8 @@ const profilesInfo = profiles.map(({ network, url }) => {
     --hotkeypad-border-container-hover: rgb(var(--muted));
     --hotkeypad-fg-muted: rgb(var(--color-text-base));
   }
+  /* the build's minifier keeps only hotkeypad's `-moz-fit-content`, which Chromium and WebKit ignore */
+  #hotkeypad :global(li[data-hotkey] div span) {
+    width: max-content;
+  }
 </style>

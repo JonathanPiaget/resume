@@ -68,3 +68,18 @@ test("keyboard focus shows a ring on the home page", async ({ page }) => {
   await page.keyboard.press("Tab");
   await expect(page.locator("a:focus")).not.toHaveCSS("outline-style", "none");
 });
+
+test("each shortcut key of the command palette fits in its box", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /command palette/i }).click();
+  const overflowingKeys = await page
+    .locator("#hotkeypad [data-hotkey] div span")
+    .evaluateAll((keys) =>
+      keys
+        .filter((key) => key.scrollWidth > key.clientWidth)
+        .map((key) => key.textContent),
+    );
+  expect(overflowingKeys).toEqual([]);
+});
