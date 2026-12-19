@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# inlang cache
+project.inlang/cache/
+
 # dependencies
 node_modules/
 
