@@ -24,9 +24,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? url);
 const portraitUrl = new URL(profile.src, canonical);
 
 // Needs the full git history: a shallow clone answers with the date of its only commit.
-const resumeModified = execSync("git log -1 --format=%cI -- cv.json messages", {
-  encoding: "utf8",
-}).trim();
+function lastResumeCommitDate() {
+  try {
+    return execSync("git log -1 --format=%cI -- cv.json messages", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return "";
+  }
+}
+const resumeModified = lastResumeCommitDate();
 
 const isIndex = ["/", "/fr", "/fr/"].includes(Astro.url.pathname);
 const isRoot = Astro.url.pathname === "/";
