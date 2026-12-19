@@ -66,7 +66,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
 <footer id="normal-footer" class="flex flex-col gap-2 print:hidden">
   <div class="flex items-baseline justify-center gap-1.5">
     {m.press_cmd_k_before()}
-    <kbd>{m.cmd()}</kbd>+<kbd>K</kbd>
+    <kbd data-modifier-key>Ctrl</kbd>+<kbd>K</kbd>
     {m.press_cmd_k_after()}
   </div>
 </footer>
@@ -84,7 +84,10 @@ const profilesInfo = profiles.map(({ network, url }) => {
   </p>
   <p>
     <kbd>Esc</kbd>
-    <kbd>Ctrl + K</kbd> {m.to_close()}
+    <kbd>
+      <span data-modifier-key>Ctrl</span> + K
+    </kbd>{" "}
+    {m.to_close()}
   </p>
 </template>
 
@@ -161,6 +164,17 @@ const profilesInfo = profiles.map(({ network, url }) => {
     },
     ...data,
   ]);
+
+  // Both keys work on a Mac, only Ctrl elsewhere; the served page says Ctrl.
+  if (navigator.userAgent.includes("Macintosh")) {
+    document
+      .querySelectorAll(
+        "[data-modifier-key], #hotkeypad [data-hotkey] div span:first-child",
+      )
+      .forEach((key) => {
+        key.textContent = "⌘";
+      });
+  }
 
   let opener: Element | null = null;
   window.addEventListener("hotkeypad:open", () => {

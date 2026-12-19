@@ -94,3 +94,29 @@ test("closing the command palette returns focus to its button", async ({
   await page.keyboard.press("Escape");
   await expect(paletteButton).toBeFocused();
 });
+
+for (const [machine, modifierKey] of [
+  ["Macintosh", "⌘"],
+  ["Windows NT 10.0", "Ctrl"],
+]) {
+  test.describe(`on ${machine}`, () => {
+    test.use({ userAgent: `Mozilla/5.0 (${machine})` });
+
+    test(`the shortcuts name the ${modifierKey} key`, async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator("#normal-footer kbd").first()).toHaveText(
+        modifierKey,
+      );
+      await page.getByRole("button", { name: /command palette/i }).click();
+      await expect(
+        page.locator("#hotkeypad [data-hotkey] span").last(),
+      ).toBeVisible();
+      await expect(
+        page.locator("#hotkeypad [data-hotkey] div span:first-child"),
+      ).toHaveText(Array(5).fill(new RegExp(`^${modifierKey}$`, "i")));
+      await expect(page.locator("#hotkeypad footer")).toContainText(
+        `${modifierKey} + K`,
+      );
+    });
+  });
+}
