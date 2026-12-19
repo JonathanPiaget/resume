@@ -1,6 +1,6 @@
 name: Ninja i18n action
 
-on: pull_request_target # zizmor: ignore[dangerous-triggers]
+on: pull_request
 
 # explicitly configure permissions, in case your GITHUB_TOKEN workflow permissions are set to read-only in repository settings
 permissions:
@@ -11,6 +11,7 @@ permissions:
 jobs:
   ninja-i18n:
     name: Ninja i18n - GitHub Lint Action
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
 
     steps:
