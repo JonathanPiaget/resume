@@ -15,12 +15,17 @@ const { title, description = m.meta_description() } = Astro.props;
 
 // Per-page absolute URLs, so shared links resolve to the page instead of the site root.
 const canonical = new URL(Astro.url.pathname, Astro.site ?? url);
-const ogImageUrl = new URL(profile.src, canonical);
+const portraitUrl = new URL(profile.src, canonical);
 
 // hreflang only on the index pages, the sole EN/FR pair.
 const isIndex = ["/", "/fr", "/fr/"].includes(Astro.url.pathname);
 const isRoot = Astro.url.pathname === "/";
 const isFrench = Astro.currentLocale === "fr";
+
+// The 1200x630 cards carry text, so one per language; other pages keep the portrait.
+const shareImageUrl = isIndex
+  ? new URL(isFrench ? "/share-fr.png" : "/share-en.png", canonical)
+  : portraitUrl;
 
 // JSON-LD. One entity (#me) shared by every page. `identity` only carries what
 // every page renders; `person` adds the CV, so /amcis/ never claims invisible content
@@ -44,7 +49,7 @@ const person = {
   ...identity,
   givenName: "Jonathan",
   familyName: "Piaget",
-  image: ogImageUrl.href,
+  image: portraitUrl.href,
   jobTitle: m.label(),
   description: m.meta_description(),
   address: {
@@ -121,13 +126,16 @@ const jsonLd = JSON.stringify({
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image" content={shareImageUrl} />
     <meta property="og:site_name" content={CV.basics.name} />
     <meta property="og:locale" content={isFrench ? "fr_CH" : "en_US"} />
     <script type="application/ld+json" is:inline set:html={jsonLd}></script>
     <meta name="referrer" content="no-referrer" />
     <!-- X falls back to the og:* tags for title, description and image. -->
-    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:card"
+      content={isIndex ? "summary_large_image" : "summary"}
+    />
     <script is:inline>
       // Applied before first paint so no page flashes the wrong theme.
       if (
