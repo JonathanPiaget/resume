@@ -13,6 +13,7 @@ import Interests from "@/components/sections/Interests.astro";
 import KeyboardManager from "@/components/KeyboardManager.astro";
 import ThemeSwitch from "@/components/ThemeSwitch.astro";
 import BackToTop from "@/components/BackToTop.astro";
+import Footer from "@/components/Footer.astro";
 
 import * as m from "../paraglide/messages.js";
 import Education from "@/components/sections/Education.astro";
@@ -38,7 +39,7 @@ import Publications from "@/components/sections/Publications.astro";
       <PersonalProjects className="print:hidden" />
     </div>
   </main>
-  <div class="h-24 print:hidden" aria-hidden="true"></div>
+  <Footer />
   <KeyboardManager />
   <BackToTop />
 </Layout>

@@ -17,10 +17,15 @@ const { title, description = m.meta_description() } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? url);
 const portraitUrl = new URL(profile.src, canonical);
 
-// hreflang only on the index pages, the sole EN/FR pair.
 const isIndex = ["/", "/fr", "/fr/"].includes(Astro.url.pathname);
 const isRoot = Astro.url.pathname === "/";
 const isFrench = Astro.currentLocale === "fr";
+
+// Pages that exist in both languages: the French one is the same path under /fr.
+const englishPath = Astro.url.pathname
+  .replace(/^\/fr(?=\/|$)/, "")
+  .replace(/\/?$/, "/");
+const hasFrenchVersion = ["/", "/privacy/"].includes(englishPath);
 
 // The 1200x630 cards carry text, so one per language; other pages keep the portrait.
 const shareImageUrl = isIndex
@@ -111,14 +116,22 @@ const jsonLd = JSON.stringify({
     <link rel="icon" href="/icon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
-    {isIndex && (
+    {hasFrenchVersion && (
       <>
-        <link rel="alternate" hreflang="en" href={new URL("/", canonical)} />
-        <link rel="alternate" hreflang="fr" href={new URL("/fr/", canonical)} />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={new URL(englishPath, canonical)}
+        />
+        <link
+          rel="alternate"
+          hreflang="fr"
+          href={new URL(`/fr${englishPath}`, canonical)}
+        />
         <link
           rel="alternate"
           hreflang="x-default"
-          href={new URL("/", canonical)}
+          href={new URL(englishPath, canonical)}
         />
       </>
     )}
@@ -151,6 +164,7 @@ const jsonLd = JSON.stringify({
         defer
         src="https://analytics.piagetjonathan.ch/script.js"
         data-website-id="d65f45e9-5eb7-4c64-82f8-844230f0826a"
+        data-do-not-track="true"
       ></script>
     )}
   </head>

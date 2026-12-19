@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Section from "@/components/Section.astro";
+import Footer from "@/components/Footer.astro";
 import { Icon } from "astro-icon/components";
 import { basics } from "@cv";
 
@@ -130,6 +131,7 @@ const links = [
       </a>
     </Section>
   </main>
+  <Footer />
 
   <script is:inline>
     const dataTheme = localStorage.getItem("data-theme");

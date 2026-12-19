@@ -1,0 +1,72 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Section from "@/components/Section.astro";
+import { basics } from "@cv";
+import * as m from "../paraglide/messages.js";
+
+const isFrench = Astro.currentLocale === "fr";
+const home = isFrench ? "/fr/" : "/";
+const otherVersion = isFrench
+  ? { lang: "en", href: "/privacy/", label: "English" }
+  : { lang: "fr", href: "/fr/privacy/", label: "Français" };
+const linkClass = "text-sm text-skin-hue hover:underline";
+---
+
+<Layout
+  title={`${m.privacy_title()} - ${basics.name}`}
+  description={m.privacy_description()}
+>
+  <main class="mx-auto max-w-3xl space-y-10 p-8 text-skin-base md:p-16">
+    <header class="space-y-4">
+      <nav class="flex justify-between">
+        <a href={home} class={linkClass}>
+          {m.not_found_home()}
+        </a>
+        <a
+          href={otherVersion.href}
+          lang={otherVersion.lang}
+          hreflang={otherVersion.lang}
+          class={linkClass}
+        >
+          {otherVersion.label}
+        </a>
+      </nav>
+      <h1 class="text-3xl md:text-4xl">{m.privacy_title()}</h1>
+      <p class="text-sm">{m.privacy_intro()}</p>
+    </header>
+
+    <Section title={m.privacy_analytics_title()}>
+      <p class="text-sm">{m.privacy_analytics_tool()}</p>
+      <p class="text-sm">{m.privacy_analytics_data()}</p>
+      <p class="text-sm">{m.privacy_analytics_ip()}</p>
+      <p class="text-sm">{m.privacy_analytics_dnt()}</p>
+    </Section>
+
+    <Section title={m.privacy_hosting_title()}>
+      <p class="text-sm">{m.privacy_hosting_github()}</p>
+      <a
+        href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
+        class={linkClass}
+      >
+        {m.privacy_hosting_github_link()}
+      </a>
+      <p class="text-sm">{m.privacy_hosting_logs()}</p>
+    </Section>
+
+    <Section title={m.privacy_storage_title()}>
+      <p class="text-sm">{m.privacy_storage_text()}</p>
+    </Section>
+
+    <Section title={m.privacy_contact_title()}>
+      <p class="text-sm">{m.privacy_contact_text()}</p>
+      <a href={`mailto:${basics.email}`} class={linkClass}>
+        {basics.email}
+      </a>
+    </Section>
+  </main>
+
+  <script is:inline>
+    const dataTheme = localStorage.getItem("data-theme");
+    if (dataTheme) document.body.setAttribute("data-theme", dataTheme);
+  </script>
+</Layout>

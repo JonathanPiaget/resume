@@ -121,5 +121,22 @@
   "select_language": "Choisir la langue",
   "open_command_palette": "Ouvrir la palette de commandes",
   "view_repository": "Voir le dépôt {name} sur {host}",
-  "back_to_top": "Retour en haut"
+  "back_to_top": "Retour en haut",
+  "privacy_link": "Confidentialité",
+  "privacy_title": "Confidentialité",
+  "privacy_description": "Ce que ce site enregistre lors de votre visite\u00a0: mesure d'audience, hébergement et ce qui est gardé dans votre navigateur.",
+  "privacy_intro": "Ce site n'a ni compte, ni formulaire, ni publicité, et ne dépose aucun cookie.",
+  "privacy_analytics_title": "Mesure d'audience",
+  "privacy_analytics_tool": "Je compte les visites avec Umami, un logiciel libre installé sur mon propre serveur, en Autriche. Il ne dépose aucun cookie et n'enregistre rien dans votre navigateur.",
+  "privacy_analytics_data": "Pour chaque page vue, il enregistre l'adresse et le titre de la page, le site d'où vous venez, votre navigateur, votre système d'exploitation et votre type d'appareil, la taille de votre écran, la langue de votre navigateur et un lieu approximatif (pays, région, ville).",
+  "privacy_analytics_ip": "Votre adresse IP sert à déduire ce lieu et à calculer un identifiant anonyme qui change chaque mois. Elle n'est pas conservée dans les statistiques, qui sont gardées sans limite de durée.",
+  "privacy_analytics_dnt": "Si votre navigateur envoie le signal «\u00a0Do Not Track\u00a0», vos visites ne sont pas comptées.",
+  "privacy_hosting_title": "Hébergement",
+  "privacy_hosting_github": "Les pages sont servies par GitHub Pages. Comme tout hébergeur, GitHub reçoit votre adresse IP, et l'enregistre à des fins de sécurité.",
+  "privacy_hosting_github_link": "Déclaration de confidentialité de GitHub",
+  "privacy_hosting_logs": "Mon propre serveur garde des journaux techniques qui contiennent votre adresse IP, pendant environ une semaine.",
+  "privacy_storage_title": "Dans votre navigateur",
+  "privacy_storage_text": "Seulement si vous changez le thème, la couleur ou la langue\u00a0: votre choix est gardé dans le stockage local de votre navigateur pour que le site s'en souvienne. Il n'est jamais envoyé à un serveur, et effacer les données du site le supprime.",
+  "privacy_contact_title": "Contact",
+  "privacy_contact_text": "Une question sur cette page\u00a0? Écrivez-moi."
 }
