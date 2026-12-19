@@ -241,21 +241,12 @@ const profilesInfo = profiles.map(({ network, url }) => {
     font-size: 12px;
   }
   #hotkeypad {
-    --hotkeypad-bg-kbd: rgb(var(--muted));
+    --hotkeypad-bg-kbd: rgb(var(--color-button-muted));
     --hotkeypad-bg-backdrop: rgb(var(--color-fill));
     --hotkeypad-bg-container: rgb(var(--color-fill));
-    --hotkeypad-bg-item-hover: rgba(var(--color-text), 20%);
+    --hotkeypad-bg-item-hover: rgba(var(--color), 10%);
     --hotkeypad-border-container: rgb(var(--muted));
-    --hotkeypad-border-container-hover: rgb(var(--color-fill));
-    --hotkeypad-fg-muted: rgb(var(--muted));
-    @media (prefers-color-scheme: dark) {
-      --hotkeypad-bg-kbd: rgb(var(--muted));
-      --hotkeypad-bg-backdrop: rgb(var(--color-fill));
-      --hotkeypad-bg-container: rgb(var(--color-fill));
-      --hotkeypad-bg-item-hover: rgba(var(--color), 10%);
-      --hotkeypad-border-container: rgb(var(--muted));
-      --hotkeypad-border-container-hover: rgb(var(--color-fill));
-      --hotkeypad-fg-muted: rgb(var(--color-text-base));
-    }
+    --hotkeypad-border-container-hover: rgb(var(--muted));
+    --hotkeypad-fg-muted: rgb(var(--color-text-base));
   }
 </style>

@@ -14,8 +14,9 @@ const colorSchemes = ["light", "dark"] as const;
 const colorThemes = ["blue", "orange", "red", "green", "cyber", "pink"];
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
-async function violationsOf(page: Page) {
+async function violationsOf(page: Page, selector = "body") {
   const { violations } = await new AxeBuilder({ page })
+    .include(selector)
     .withTags(wcagTags)
     .analyze();
   return violations.map(({ id, nodes }) => ({
@@ -39,7 +40,9 @@ for (const colorScheme of colorSchemes) {
     }
 
     for (const colorTheme of colorThemes) {
-      test(`home in the ${colorTheme} theme`, async ({ page }) => {
+      test(`home and its command palette in the ${colorTheme} theme`, async ({
+        page,
+      }) => {
         await page.addInitScript(
           (theme) => localStorage.setItem("data-theme", theme),
           colorTheme,
@@ -50,6 +53,11 @@ for (const colorScheme of colorSchemes) {
           colorTheme,
         );
         expect(await violationsOf(page)).toEqual([]);
+
+        await page.getByRole("button", { name: /command palette/i }).click();
+        // axe cannot judge contrast while the palette fades in
+        await expect(page.locator("#hotkeypad")).toHaveCSS("opacity", "1");
+        expect(await violationsOf(page, "#hotkeypad")).toEqual([]);
       });
     }
   });
