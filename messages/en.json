@@ -119,5 +119,6 @@
   "select_color_theme": "Select color theme",
   "select_language": "Select language",
   "open_command_palette": "Open command palette",
-  "view_repository": "View {name} repository on {host}"
+  "view_repository": "View {name} repository on {host}",
+  "footer_icon_credit": "Website icon made by"
 }
