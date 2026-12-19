@@ -70,15 +70,10 @@
       --color-text-muted: 95, 95, 95;
       --color-text-inverted: 255, 240, 245;
       --color-fill: 252, 228, 236;
-      /* Material Design Pink 100 */
       --muted: 244, 143, 177;
-      /* Material Design Pink 200 */
       --color: 194, 24, 91;
-      /* Material Design Pink 500 */
       --color-button-accent: 194, 24, 91;
-      /* Material Design Pink 500 */
       --color-button-accent-hover: 136, 14, 79;
-      /* Material Design Pink 700 */
       --color-button-muted: 255, 255, 255;
     }
   }
