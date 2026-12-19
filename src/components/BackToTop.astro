@@ -35,7 +35,7 @@ import * as m from "../paraglide/messages.js";
 </script>
 
 <style>
-  /* Sits above the command palette button, which is fixed at 10px / 50px up to 600px wide. */
+  /* Sits above the command palette button. */
   #backToTop {
     right: 10px;
     bottom: 70px;
@@ -43,7 +43,7 @@ import * as m from "../paraglide/messages.js";
     height: 50px;
   }
 
-  /* From 601px the palette banner takes the bottom edge; stay beside the 80rem content column. */
+  /* The palette banner takes the bottom edge; stay beside the content column. */
   @media (min-width: 601px) {
     #backToTop {
       right: max(12px, calc((100vw - 80rem) / 2 + 12px));
