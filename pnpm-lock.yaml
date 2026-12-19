@@ -14,9 +14,6 @@ importers:
       '@astrojs/tailwind':
         specifier: ^6.0.2
         version: 6.0.2(astro@7.4.14(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(terser@5.51.4)(yaml@2.9.1))(tailwindcss@3.4.19(yaml@2.9.1))
-      '@fancyapps/ui':
-        specifier: ^6.1.15
-        version: 6.1.15
       '@iconify-json/mdi':
         specifier: ^1.2.3
         version: 1.2.3
@@ -685,9 +682,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@fancyapps/ui@6.1.15':
-    resolution: {integrity: sha512-J1w/ZLhkXzMSHZ7Bg1iX7GFA/YkH/Ka+r2HIX4pchwu6PNalfyzzgxghhP92CWlbH4ssV8qYPJ/KQcdRW5TVVw==}
 
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
@@ -3825,8 +3819,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
-
-  '@fancyapps/ui@6.1.15': {}
 
   '@iconify-json/mdi@1.2.3':
     dependencies:

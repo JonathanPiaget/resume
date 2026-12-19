@@ -11,7 +11,6 @@
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/tailwind": "^6.0.2",
-    "@fancyapps/ui": "^6.1.15",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/simple-icons": "^1.2.106",
