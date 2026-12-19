@@ -168,6 +168,7 @@ const currentLang = getLocale();
   if (langSelect) {
     langSelect.addEventListener("change", (e) => {
       const selectedLang = (e.target as HTMLSelectElement).value;
+      localStorage.setItem("lang", selectedLang);
       // Example: redirect to the corresponding route
       // “/” for English, “/fr/” for French, etc.
       if (selectedLang === "en") {
