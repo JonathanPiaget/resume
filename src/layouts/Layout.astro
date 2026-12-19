@@ -1,6 +1,5 @@
 ---
 import profile from "@/assets/profile.png";
-import ArtPlums from "@/components/ArtPlums.astro";
 import CV from "@cv";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import * as m from "../paraglide/messages.js";
@@ -151,7 +150,6 @@ const jsonLd = JSON.stringify({
     <div class="absolute top-0 -z-10 h-full w-full print:hidden">
       <div class="absolute bottom-auto left-[20%] right-auto top-0 h-[200px] w-[200px] -translate-x-[30%] translate-y-[20%] rounded-full bg-skin-hue/10 blur-[80px] invert-0 dark:bg-white/5"></div>
     </div>
-    <ArtPlums />
     <slot />
     <style>
       body,
