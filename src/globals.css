@@ -14,14 +14,14 @@
 
     [data-theme="blue"] {
       --color-text-base: 15, 23, 42;
-      --color-text-muted: 100, 116, 139;
+      --color-text-muted: 71, 85, 105;
       --color-text-inverted: 240, 240, 240;
-      --color-fill: 203, 213, 225;
+      --color-fill: 226, 232, 240;
       --muted: 148, 163, 184;
-      --color: 59, 130, 246;
-      --color-button-accent: 59, 130, 246;
-      --color-button-accent-hover: 0, 185, 255;
-      --color-button-muted: 226, 232, 240;
+      --color: 29, 78, 216;
+      --color-button-accent: 29, 78, 216;
+      --color-button-accent-hover: 30, 64, 175;
+      --color-button-muted: 241, 245, 249;
     }
 
     [data-theme="red"] {
