@@ -204,7 +204,9 @@ const currentLang = getLocale();
   }
   /* The new page must show its final colours at once: text still fading from
      the old theme is unreadable on the new background. */
-  html:active-view-transition * {
+  html:active-view-transition *,
+  html:active-view-transition *::before,
+  html:active-view-transition *::after {
     transition: none !important;
   }
 </style>
