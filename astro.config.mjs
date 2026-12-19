@@ -32,6 +32,8 @@ export default defineConfig({
       paraglideVitePlugin({
         project: "./project.inlang",
         outdir: "./src/paraglide",
+        // `astro build` defaults to virtual modules, whose `messages.js` a running dev server cannot resolve
+        outputStructure: "message-modules",
       }),
     ],
   },
