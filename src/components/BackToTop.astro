@@ -1,0 +1,55 @@
+---
+import { Icon } from "astro-icon/components";
+import * as m from "../paraglide/messages.js";
+---
+
+<button
+  id="backToTop"
+  type="button"
+  aria-label={m.back_to_top()}
+  title={m.back_to_top()}
+  class="invisible fixed z-40 flex cursor-pointer items-center justify-center rounded-full bg-skin-button-accent text-skin-inverted shadow-md hover:bg-skin-button-accent-hover print:hidden"
+>
+  <Icon name="ri:arrow-up-line" width={22} height={22} aria-hidden="true" />
+</button>
+
+<script>
+  const button = document.getElementById("backToTop")!;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const showAfterOneScreen = () => {
+    button.classList.toggle("invisible", window.scrollY < window.innerHeight);
+  };
+
+  const backToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+    document.querySelector<HTMLElement>("h1")?.focus({ preventScroll: true });
+  };
+
+  window.addEventListener("scroll", showAfterOneScreen, { passive: true });
+  button.addEventListener("click", backToTop);
+  showAfterOneScreen();
+</script>
+
+<style>
+  /* Sits above the command palette button, which is fixed at 10px / 50px up to 600px wide. */
+  #backToTop {
+    right: 10px;
+    bottom: 70px;
+    width: 50px;
+    height: 50px;
+  }
+
+  /* From 601px the palette banner takes the bottom edge; stay beside the 80rem content column. */
+  @media (min-width: 601px) {
+    #backToTop {
+      right: max(12px, calc((100vw - 80rem) / 2 + 12px));
+      bottom: 56px;
+      width: 44px;
+      height: 44px;
+    }
+  }
+</style>
