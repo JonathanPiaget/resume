@@ -111,5 +111,8 @@
   "to_navigate": "to navigate",
   "to_close": "to close",
   "press_cmd_k_before": "Press",
-  "press_cmd_k_after": "to open the command palette."
+  "press_cmd_k_after": "to open the command palette.",
+  "not_found_title": "Page not found",
+  "not_found_text": "This page does not exist or has moved.",
+  "not_found_home": "← Full CV"
 }

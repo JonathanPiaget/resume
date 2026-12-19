@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { basics } from "@cv";
+import * as m from "../paraglide/messages.js";
+
+const versions = [
+  { locale: "en", home: "/" },
+  { locale: "fr", home: "/fr/" },
+] as const;
+---
+
+<Layout title={`${m.not_found_title()} - ${basics.name}`}>
+  <main class="mx-auto max-w-3xl space-y-10 p-8 text-skin-base md:p-16">
+    <p class="font-mono text-xs uppercase tracking-widest text-skin-hue">404</p>
+    {versions.map(({ locale, home }) => (
+      <section lang={locale}>
+        <h1 class="text-3xl md:text-4xl">
+          {m.not_found_title({}, { locale })}
+        </h1>
+        <p class="text-sm">{m.not_found_text({}, { locale })}</p>
+        <a href={home} class="text-sm text-skin-hue hover:underline">
+          {m.not_found_home({}, { locale })}
+        </a>
+      </section>
+    ))}
+  </main>
+
+  <script is:inline>
+    {
+      const locale = location.pathname.startsWith("/fr/") ? "fr" : "en";
+      const heading = (section) =>
+        section.querySelector("h1").textContent.trim();
+      const sections = [...document.querySelectorAll("main section")];
+      const shown = sections.find((section) => section.lang === locale);
+      document.documentElement.lang = locale;
+      document.title = document.title.replace(
+        heading(sections[0]),
+        heading(shown),
+      );
+      sections.forEach((section) => (section.hidden = section !== shown));
+    }
+  </script>
+</Layout>
