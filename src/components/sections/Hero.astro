@@ -49,7 +49,7 @@ const { name, profiles, email } = basics;
           );
         })}
         <button
-          class="footer-button max-sm:hidden group flex h-8 w-9 cursor-pointer items-center justify-center rounded-md text-skin-hue hover:bg-skin-button-accent hover:text-skin-inverted print:!hidden [&>span]:hover:text-skin-inverted"
+          class="footer-button group flex h-8 w-9 cursor-pointer items-center justify-center rounded-md text-skin-hue hover:bg-skin-button-accent hover:text-skin-inverted print:!hidden [&>span]:hover:text-skin-inverted"
           aria-label={m.open_command_palette()}
         >
           <Icon name="ri:command-fill" class="h-5 w-5" />
@@ -97,6 +97,13 @@ const { name, profiles, email } = basics;
   footer a,
   footer button {
     @apply inline-flex size-8 items-center justify-center rounded-md p-1 text-skin-hue transition-all duration-500 ease-linear hover:bg-skin-button-accent hover:text-skin-inverted;
+  }
+
+  /* The floating palette button of KeyboardManager takes over at this width. */
+  @media (width <= 600px) {
+    footer .footer-button {
+      display: none;
+    }
   }
 
   @media (width <= 700px) {
