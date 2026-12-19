@@ -125,44 +125,14 @@ const { name, profiles, email } = basics;
 </style>
 
 <script>
-  const select = document.getElementById("themeSwitch") as HTMLSelectElement;
-  const theme = localStorage.getItem("theme");
-  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  let wasDark = false;
 
-  if (theme !== null) {
-    select.value = theme;
-  } else {
-    select.value = systemTheme;
-  }
-
-  function updateTheme(value: string) {
-    const theme = value === "system" ? systemTheme : value;
-    document.documentElement.classList.remove("light", "dark");
-    document.documentElement.classList.add(theme);
-    localStorage.setItem("theme", value);
-  }
-
-  updateTheme(select.value);
-
-  select.addEventListener("change", (event: Event) => {
-    const select = event.target as HTMLSelectElement;
-    updateTheme(select.value);
-  });
-
-  // Deshabilitar modo oscuro al imprimir
   window.addEventListener("beforeprint", () => {
+    wasDark = document.documentElement.classList.contains("dark");
     document.documentElement.classList.remove("dark");
   });
 
-  // Restaurar el modo oscuro después de imprimir
   window.addEventListener("afterprint", () => {
-    if (
-      select.value === "dark" ||
-      (select.value === "system" && systemTheme === "dark")
-    ) {
-      document.documentElement.classList.add("dark");
-    }
+    document.documentElement.classList.toggle("dark", wasDark);
   });
 </script>
