@@ -8,11 +8,16 @@ import "../globals.css";
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const { url, theme } = CV.basics;
 
-const { title, description = m.meta_description() } = Astro.props;
+const {
+  title,
+  description = m.meta_description(),
+  noindex = false,
+} = Astro.props;
 
 // Per-page absolute URLs, so shared links resolve to the page instead of the site root.
 const canonical = new URL(Astro.url.pathname, Astro.site ?? url);
@@ -121,7 +126,11 @@ const jsonLd = JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/icon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonical} />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
     {hasFrenchVersion && (
       <>
         <link
