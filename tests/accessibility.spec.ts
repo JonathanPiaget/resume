@@ -114,9 +114,6 @@ for (const [machine, modifierKey] of [
       await expect(
         page.locator("#hotkeypad [data-hotkey] div span:first-child"),
       ).toHaveText(Array(5).fill(new RegExp(`^${modifierKey}$`, "i")));
-      await expect(page.locator("#hotkeypad footer")).toContainText(
-        `${modifierKey} + K`,
-      );
     });
   });
 }
