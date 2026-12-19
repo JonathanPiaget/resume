@@ -54,3 +54,9 @@ for (const colorScheme of colorSchemes) {
     }
   });
 }
+
+test("keyboard focus shows a ring on the home page", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator("a:focus")).not.toHaveCSS("outline-style", "none");
+});

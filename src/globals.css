@@ -1,6 +1,11 @@
 @tailwind base;
 
 @layer base {
+  /* hotkeypad/reset.css unsets the browser focus ring on every element */
+  :focus-visible {
+    outline: revert;
+  }
+
   :root {
     --color-text-base: 0, 0, 0;
     --color-text-muted: 100, 100, 100;
