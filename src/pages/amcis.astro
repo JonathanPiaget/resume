@@ -51,7 +51,7 @@ const links = [
   {
     label: "AIS eLibrary",
     href: paper.aisUrl,
-    icon: "mdi:open-in-new",
+    icon: "mdi:library-outline",
   },
 ];
 ---
@@ -86,6 +86,7 @@ const links = [
         >
           <Icon name={icon} width={20} height={20} />
           {label}
+          <Icon name="ri:arrow-up-line" class="rotate-45" aria-hidden="true" />
         </a>
       ))}
     </nav>
