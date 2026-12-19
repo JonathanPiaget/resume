@@ -84,16 +84,24 @@ test("each shortcut key of the command palette fits in its box", async ({
   expect(overflowingKeys).toEqual([]);
 });
 
-test("closing the command palette returns focus to its button", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const paletteButton = page.getByRole("button", { name: /command palette/i });
-  await paletteButton.click();
-  await expect(page.getByRole("textbox")).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(paletteButton).toBeFocused();
-});
+for (const width of widths) {
+  test(`closing the command palette returns focus to its button at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const paletteButtons = await page
+      .getByRole("button", { name: /command palette/i })
+      .all();
+    expect(paletteButtons).not.toHaveLength(0);
+    for (const paletteButton of paletteButtons) {
+      await paletteButton.click();
+      await expect(page.getByRole("textbox")).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(paletteButton).toBeFocused();
+    }
+  });
+}
 
 for (const [machine, modifierKey] of [
   ["Macintosh", "⌘"],

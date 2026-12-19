@@ -70,9 +70,13 @@ const profilesInfo = profiles.map(({ network, url }) => {
     {m.press_cmd_k_after()}
   </div>
 </footer>
-<div class="footer-button print:hidden">
+<button
+  type="button"
+  class="footer-button print:hidden"
+  aria-label={m.open_command_palette()}
+>
   <Icon name="ri:command-fill" width={20} height={20} class="text-skin-hue" />
-</div>
+</button>
 
 <template id="hotkeypad-footer">
   <p>
