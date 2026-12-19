@@ -96,18 +96,14 @@ const work = [
                           target="_blank"
                         >
                           {name}
-                        </a>
-                      ) : (
-                        <span>{name}</span>
-                      )}
-                      {url && (
-                        <span class="inline-block text-skin-hue">
                           <Icon
                             name="ri:arrow-up-line"
                             class="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px rotate-45 transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 group-focus-visible/link:-translate-y-1 group-focus-visible/link:translate-x-1 motion-reduce:transition-none"
                             aria-hidden="true"
                           />
-                        </span>
+                        </a>
+                      ) : (
+                        <span>{name}</span>
                       )}
                     </span>
                   </div>

@@ -6,11 +6,12 @@ setLocale("en");
 ---
 
 <script>
-  if (!sessionStorage.getItem("locale-redirected")) {
-    sessionStorage.setItem("locale-redirected", "1");
-    if (navigator.language.startsWith("fr")) {
-      location.replace("/fr/");
-    }
+  const pickedLang = localStorage.getItem("lang");
+  const wantsFrench = pickedLang
+    ? pickedLang === "fr"
+    : navigator.language.startsWith("fr");
+  if (wantsFrench) {
+    location.replace("/fr/");
   }
 </script>
 

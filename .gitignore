@@ -4,6 +4,12 @@ dist/
 # generated types
 .astro/
 
+# inlang cache
+project.inlang/cache/
+
+# playwright
+test-results/
+
 # dependencies
 node_modules/
 

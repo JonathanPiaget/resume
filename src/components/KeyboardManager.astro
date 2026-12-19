@@ -66,13 +66,17 @@ const profilesInfo = profiles.map(({ network, url }) => {
 <footer id="normal-footer" class="flex flex-col gap-2 print:hidden">
   <div class="flex items-baseline justify-center gap-1.5">
     {m.press_cmd_k_before()}
-    <kbd>{m.cmd()}</kbd>+<kbd>K</kbd>
+    <kbd data-modifier-key>Ctrl</kbd>+<kbd>K</kbd>
     {m.press_cmd_k_after()}
   </div>
 </footer>
-<div class="footer-button print:hidden">
+<button
+  type="button"
+  class="footer-button print:hidden"
+  aria-label={m.open_command_palette()}
+>
   <Icon name="ri:command-fill" width={20} height={20} class="text-skin-hue" />
-</div>
+</button>
 
 <template id="hotkeypad-footer">
   <p>
@@ -84,7 +88,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
   </p>
   <p>
     <kbd>Esc</kbd>
-    <kbd>Ctrl + K</kbd> {m.to_close()}
+    {m.to_close()}
   </p>
 </template>
 
@@ -156,15 +160,37 @@ const profilesInfo = profiles.map(({ network, url }) => {
       hotkey: "ctrl+E",
       section: actionsText,
       handler: () => {
-        window.open("mailto:pro@piagetjonathan.ch", "_blank");
+        window.location.href = "mailto:pro@piagetjonathan.ch";
       },
     },
     ...data,
   ]);
 
+  // Both keys work on a Mac, only Ctrl elsewhere; the served page says Ctrl.
+  if (navigator.userAgent.includes("Macintosh")) {
+    document
+      .querySelectorAll(
+        "[data-modifier-key], #hotkeypad [data-hotkey] div span:first-child",
+      )
+      .forEach((key) => {
+        key.textContent = "⌘";
+      });
+  }
+
+  let opener: Element | null = null;
+  window.addEventListener("hotkeypad:open", () => {
+    opener ??= document.activeElement;
+  });
+  window.addEventListener("hotkeypad:close", () => {
+    if (opener instanceof HTMLElement) opener.focus();
+    opener = null;
+  });
+
   const footerButtons = document.querySelectorAll(".footer-button");
   footerButtons.forEach((button) => {
     button.addEventListener("click", () => {
+      // Safari does not focus a button on click
+      opener = button;
       let event = new KeyboardEvent("keydown", {
         key: "K",
         code: "KeyK",
@@ -218,7 +244,7 @@ const profilesInfo = profiles.map(({ network, url }) => {
   }
 
   footer {
-    @apply bg-skin-button-accent;
+    @apply bg-skin-button-accent text-skin-inverted;
     position: fixed;
     bottom: 0px;
     width: 100%;
@@ -235,27 +261,26 @@ const profilesInfo = profiles.map(({ network, url }) => {
     animation-range: entry 100% cover 10%;
   }
   kbd {
-    @apply bg-skin-muted;
+    @apply bg-skin-muted text-skin-base;
     border-radius: 4px;
     padding: 2px 4px;
     font-size: 12px;
   }
   #hotkeypad {
-    --hotkeypad-bg-kbd: rgb(var(--muted));
+    --hotkeypad-bg-kbd: rgb(var(--color-button-muted));
     --hotkeypad-bg-backdrop: rgb(var(--color-fill));
     --hotkeypad-bg-container: rgb(var(--color-fill));
-    --hotkeypad-bg-item-hover: rgba(var(--color-text), 20%);
+    --hotkeypad-bg-item-hover: rgba(var(--color), 10%);
     --hotkeypad-border-container: rgb(var(--muted));
-    --hotkeypad-border-container-hover: rgb(var(--color-fill));
-    --hotkeypad-fg-muted: rgb(var(--muted));
-    @media (prefers-color-scheme: dark) {
-      --hotkeypad-bg-kbd: rgb(var(--muted));
-      --hotkeypad-bg-backdrop: rgb(var(--color-fill));
-      --hotkeypad-bg-container: rgb(var(--color-fill));
-      --hotkeypad-bg-item-hover: rgba(var(--color), 10%);
-      --hotkeypad-border-container: rgb(var(--muted));
-      --hotkeypad-border-container-hover: rgb(var(--color-fill));
-      --hotkeypad-fg-muted: rgb(var(--color-text-base));
-    }
+    --hotkeypad-border-container-hover: rgb(var(--muted));
+    --hotkeypad-fg-muted: rgb(var(--color-text-base));
+  }
+  /* the build's minifier keeps only hotkeypad's `-moz-fit-content`, which Chromium and WebKit ignore */
+  #hotkeypad :global(li[data-hotkey] div span) {
+    width: max-content;
+  }
+  #hotkeypad :global(li[data-hotkey] p),
+  #hotkeypad :global([data-section] h4) {
+    text-transform: none;
   }
 </style>

@@ -1,28 +1,55 @@
 ---
+import { execSync } from "node:child_process";
 import profile from "@/assets/profile.png";
-import ArtPlums from "@/components/ArtPlums.astro";
 import CV from "@cv";
-import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import * as m from "../paraglide/messages.js";
 import "../globals.css";
 
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
 const { url, theme } = CV.basics;
 
-const { title, description = m.meta_description() } = Astro.props;
+const {
+  title,
+  description = m.meta_description(),
+  noindex = false,
+} = Astro.props;
 
 // Per-page absolute URLs, so shared links resolve to the page instead of the site root.
 const canonical = new URL(Astro.url.pathname, Astro.site ?? url);
-const ogImageUrl = new URL(profile.src, canonical);
+const portraitUrl = new URL(profile.src, canonical);
 
-// hreflang only on the index pages, the sole EN/FR pair.
+// Needs the full git history: a shallow clone answers with the date of its only commit.
+function lastResumeCommitDate() {
+  try {
+    return execSync("git log -1 --format=%cI -- cv.json messages", {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+  } catch {
+    return "";
+  }
+}
+const resumeModified = lastResumeCommitDate();
+
 const isIndex = ["/", "/fr", "/fr/"].includes(Astro.url.pathname);
 const isRoot = Astro.url.pathname === "/";
 const isFrench = Astro.currentLocale === "fr";
+
+// Pages that exist in both languages: the French one is the same path under /fr.
+const englishPath = Astro.url.pathname
+  .replace(/^\/fr(?=\/|$)/, "")
+  .replace(/\/?$/, "/");
+const hasFrenchVersion = ["/", "/privacy/"].includes(englishPath);
+
+// The 1200x630 cards carry text, so one per language; other pages keep the portrait.
+const shareImageUrl = isIndex
+  ? new URL(isFrench ? "/share-fr.png" : "/share-en.png", canonical)
+  : portraitUrl;
 
 // JSON-LD. One entity (#me) shared by every page. `identity` only carries what
 // every page renders; `person` adds the CV, so /amcis/ never claims invisible content
@@ -46,7 +73,7 @@ const person = {
   ...identity,
   givenName: "Jonathan",
   familyName: "Piaget",
-  image: ogImageUrl.href,
+  image: portraitUrl.href,
   jobTitle: m.label(),
   description: m.meta_description(),
   address: {
@@ -90,7 +117,7 @@ const jsonLd = JSON.stringify({
           url: canonical.href,
           inLanguage: Astro.currentLocale,
           dateCreated: "2024-12-22T12:58:33-05:00",
-          dateModified: new Date().toISOString(),
+          ...(resumeModified && { dateModified: resumeModified }),
           mainEntity: person,
         }
       : identity,
@@ -106,15 +133,28 @@ const jsonLd = JSON.stringify({
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/icon.png" />
-    <link rel="canonical" href={canonical} />
-    {isIndex && (
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+    {hasFrenchVersion && (
       <>
-        <link rel="alternate" hreflang="en" href={new URL("/", canonical)} />
-        <link rel="alternate" hreflang="fr" href={new URL("/fr/", canonical)} />
+        <link
+          rel="alternate"
+          hreflang="en"
+          href={new URL(englishPath, canonical)}
+        />
+        <link
+          rel="alternate"
+          hreflang="fr"
+          href={new URL(`/fr${englishPath}`, canonical)}
+        />
         <link
           rel="alternate"
           hreflang="x-default"
-          href={new URL("/", canonical)}
+          href={new URL(englishPath, canonical)}
         />
       </>
     )}
@@ -122,13 +162,16 @@ const jsonLd = JSON.stringify({
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image" content={shareImageUrl} />
     <meta property="og:site_name" content={CV.basics.name} />
     <meta property="og:locale" content={isFrench ? "fr_CH" : "en_US"} />
     <script type="application/ld+json" is:inline set:html={jsonLd}></script>
     <meta name="referrer" content="no-referrer" />
     <!-- X falls back to the og:* tags for title, description and image. -->
-    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:card"
+      content={isIndex ? "summary_large_image" : "summary"}
+    />
     <script is:inline>
       // Applied before first paint so no page flashes the wrong theme.
       if (
@@ -144,14 +187,15 @@ const jsonLd = JSON.stringify({
         defer
         src="https://analytics.piagetjonathan.ch/script.js"
         data-website-id="d65f45e9-5eb7-4c64-82f8-844230f0826a"
+        data-do-not-track="true"
       ></script>
     )}
+    <slot name="head" />
   </head>
   <body data-theme={theme} class="relative bg-skin-fill font-sans">
     <div class="absolute top-0 -z-10 h-full w-full print:hidden">
       <div class="absolute bottom-auto left-[20%] right-auto top-0 h-[200px] w-[200px] -translate-x-[30%] translate-y-[20%] rounded-full bg-skin-hue/10 blur-[80px] invert-0 dark:bg-white/5"></div>
     </div>
-    <ArtPlums />
     <slot />
     <style>
       body,

@@ -6,12 +6,12 @@
     "dev": "astro dev",
     "build": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide && astro check && astro build",
     "preview": "astro preview",
+    "test": "playwright test",
     "postinstall": "paraglide-js compile --project ./project.inlang --outdir ./src/paraglide"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/tailwind": "^6.0.2",
-    "@fancyapps/ui": "^6.1.15",
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/simple-icons": "^1.2.106",
@@ -27,6 +27,8 @@
   },
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "rimraf": "^6.1.4",
