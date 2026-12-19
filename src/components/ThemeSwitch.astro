@@ -202,4 +202,9 @@ const currentLang = getLocale();
   .dark::view-transition-new(root) {
     z-index: 1;
   }
+  /* The new page must show its final colours at once: text still fading from
+     the old theme is unreadable on the new background. */
+  html:active-view-transition * {
+    transition: none !important;
+  }
 </style>
