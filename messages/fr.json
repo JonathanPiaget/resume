@@ -121,6 +121,5 @@
   "select_language": "Choisir la langue",
   "open_command_palette": "Ouvrir la palette de commandes",
   "view_repository": "Voir le dépôt {name} sur {host}",
-  "footer_icon_credit": "Icône du site par",
   "back_to_top": "Retour en haut"
 }

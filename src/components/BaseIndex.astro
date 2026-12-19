@@ -10,7 +10,6 @@ import PersonalProjects from "@/components/sections/PersonalProjects.astro";
 import Skills from "@/components/sections/Skills.astro";
 import Languages from "@/components/sections/Languages.astro";
 import Interests from "@/components/sections/Interests.astro";
-import Tail from "@/components/sections/Tail.astro";
 import KeyboardManager from "@/components/KeyboardManager.astro";
 import ThemeSwitch from "@/components/ThemeSwitch.astro";
 import BackToTop from "@/components/BackToTop.astro";
@@ -39,8 +38,7 @@ import Publications from "@/components/sections/Publications.astro";
       <PersonalProjects className="print:hidden" />
     </div>
   </main>
-  <div class="border-t border-solid border-skin-hue print:hidden"></div>
-  <Tail />
+  <div class="h-24 print:hidden" aria-hidden="true"></div>
   <KeyboardManager />
   <BackToTop />
 </Layout>

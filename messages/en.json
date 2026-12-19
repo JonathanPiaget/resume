@@ -121,6 +121,5 @@
   "select_language": "Select language",
   "open_command_palette": "Open command palette",
   "view_repository": "View {name} repository on {host}",
-  "footer_icon_credit": "Website icon made by",
   "back_to_top": "Back to top"
 }
