@@ -5,7 +5,8 @@ Astro resume site, EN/FR, deployed to GitHub Pages at https://piagetjonathan.ch 
 ## Rules
 
 - **Never run `pnpm dev`** — a dev server is always already open in the user's terminal.
-- **Verify with `pnpm build`** — it compiles Paraglide, typechecks (`astro check`), then builds. It is the only check available here.
+- **Verify with `pnpm build`** — it compiles Paraglide, typechecks (`astro check`), then builds.
+- **Then `pnpm test`** — axe (WCAG 2.2 AA) on every page of `dist/`, light and dark, 375 and 1280 px, plus the home page in each colour theme. A new page goes in the `pages` list of `tests/accessibility.spec.ts`. First run: `pnpm exec playwright install chromium`.
 - **Run `pre-commit run --all-files` before handing back** — CI gates on the same hooks (prettier, gitleaks, actionlint, zizmor).
 
 ## Where content lives
