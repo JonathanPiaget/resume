@@ -56,9 +56,9 @@ const { name, profiles, email } = basics;
         </button>
       </footer>
     </div>
-    <figure class="relative w-fit">
+    <figure class="w-fit">
       <Image
-        class="shadow-skin-hues shadow-lg"
+        class="shadow-[0_1px_2px_rgb(0_0_0/0.08),0_4px_8px_rgb(0_0_0/0.08),0_16px_32px_-8px_rgb(0_0_0/0.18)] outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
         height={600}
         width={600}
         src={profile}
@@ -67,12 +67,6 @@ const { name, profiles, email } = basics;
         widths={[128, 256, 384]}
         sizes="8rem"
       />
-      <div class="pointer-events-none absolute -inset-2">
-        <div class="absolute -inset-y-8 right-0 w-px bg-skin-hue/50 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-        <div class="absolute -inset-y-8 left-0 w-px bg-skin-hue/50 [mask-image:linear-gradient(to_top,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-        <div class="absolute -inset-x-8 bottom-0 h-px bg-skin-hue/50 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-        <div class="absolute -inset-x-8 top-0 h-px bg-skin-hue/50 [mask-image:linear-gradient(to_left,transparent,white_4rem,white_calc(100%-4rem),transparent)]"></div>
-      </div>
     </figure>
   </div>
 </Section>
