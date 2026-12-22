@@ -184,6 +184,7 @@
     font-size: 13px;
   }
 
+  section,
   ul,
   li {
     break-inside: avoid;
