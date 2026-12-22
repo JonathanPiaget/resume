@@ -68,9 +68,9 @@ const work = [
           <li class="relative print:py-2">
             <div
               data-expanded="false"
-              class="expand-container group relative grid pb-1 transition-all sm:grid-cols-12 sm:gap-8 md:gap-6 lg:hover:!opacity-100"
+              class="expand-container group relative grid pb-1 transition-all sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-8 md:gap-6 lg:hover:!opacity-100"
             >
-              <header class="relative mr-1 mt-1 text-xs font-semibold sm:col-span-2">
+              <header class="relative mr-1 mt-1 text-xs font-semibold">
                 <time datetime={startDate} data-title={startDate}>
                   {startYear}
                 </time>{" "}
@@ -79,7 +79,7 @@ const work = [
                   {endYear}
                 </time>
               </header>
-              <div class="relative flex flex-col pb-6 before:absolute before:-ml-6 before:mt-2 before:h-full before:w-px before:bg-skin-muted sm:col-span-10">
+              <div class="relative flex flex-col pb-6 before:absolute before:-ml-6 before:mt-2 before:h-full before:w-px before:bg-skin-muted">
                 <div class="absolute mt-2 h-2 w-2 -translate-x-[1.71rem] rounded-full bg-skin-muted ring ring-skin-fill" />
                 <h3>
                   <div
