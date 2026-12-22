@@ -7,7 +7,7 @@ import * as m from "../paraglide/messages.js";
 const currentLang = getLocale();
 ---
 
-<div class="inline-flex items-center print:hidden">
+<div class="inline-flex flex-wrap items-center gap-2 print:hidden">
   <div class="group/theme flex cursor-pointer items-center gap-2 rounded-md bg-transparent">
     <button
       id="themeSwitch"
@@ -41,7 +41,7 @@ const currentLang = getLocale();
   </div>
 
   <!-- LANGUAGE SELECTOR BLOCK -->
-  <div class="group/lang ml-2 flex cursor-pointer items-center gap-2 rounded-md bg-transparent">
+  <div class="group/lang flex cursor-pointer items-center gap-2 rounded-md bg-transparent">
     <label for="langSelect" class="sr-only">
       {m.select_language()}
     </label>
