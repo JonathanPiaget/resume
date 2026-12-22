@@ -64,8 +64,8 @@ const { name, profiles, email } = basics;
         src={profile}
         alt={name}
         priority
-        widths={[128, 256, 384]}
-        sizes="8rem"
+        widths={[176, 352, 528]}
+        sizes="11rem"
       />
     </figure>
   </div>
@@ -77,7 +77,7 @@ const { name, profiles, email } = basics;
   }
 
   img {
-    @apply aspect-square w-32 rounded-2xl bg-cover;
+    @apply aspect-square w-44 rounded-2xl bg-cover print:w-32;
   }
 
   span {
