@@ -25,6 +25,13 @@ async function violationsOf(page: Page, selector = "body") {
   }));
 }
 
+test.beforeEach(async ({ page }) => {
+  await page.route(
+    (url) => url.hostname !== "localhost",
+    (route) => route.abort(),
+  );
+});
+
 for (const colorScheme of colorSchemes) {
   test.describe(colorScheme, () => {
     test.use({ colorScheme });
