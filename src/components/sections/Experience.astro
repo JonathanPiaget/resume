@@ -15,6 +15,17 @@ const work = [
     location_type: m.on_site(),
   },
   {
+    startDate: "2022",
+    endDate: null,
+    position: m.freelance_developer(),
+    summary: [
+      m.freelance_summary_1(),
+      m.freelance_summary_2(),
+      m.freelance_summary_3(),
+    ],
+    location_type: m.remote(),
+  },
+  {
     name: m.sem(),
     startDate: "2021-10-01",
     endDate: "2022-08-01",
@@ -74,10 +85,10 @@ const work = [
                 <h3>
                   <div
                     class="group/link inline-flex items-center text-lg leading-tight focus-visible:text-amber-500"
-                    aria-label={`${position} - ${name}`}
+                    aria-label={name ? `${position} - ${name}` : position}
                   >
                     <span>
-                      {position} <span>@</span>
+                      {position} {name && <span>@</span>}
                       {url ? (
                         <a
                           class="text-skin-hue"

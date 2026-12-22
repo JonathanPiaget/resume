@@ -134,5 +134,10 @@
   "privacy_storage_title": "In your browser",
   "privacy_storage_text": "Only if you change the theme, the colour or the language: your choice is saved in your browser's local storage so the site remembers it. It is never sent to a server, and clearing the site's data removes it.",
   "privacy_contact_title": "Contact",
-  "privacy_contact_text": "A question about this page? Write to me."
+  "privacy_contact_text": "A question about this page? Write to me.",
+  "freelance_developer": "Freelance full-stack developer",
+  "remote": "Remote",
+  "freelance_summary_1": "Eboxing: web platform and Flutter mobile app for the Light-Contact Boxing Association (licenses, tournaments, rankings)",
+  "freelance_summary_2": "FightRight: website for a combat sports gym, with an online store for memberships",
+  "freelance_summary_3": "Daylee: website for a lunch delivery and catering company, menu updated by the client via a CMS"
 }
