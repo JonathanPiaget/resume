@@ -5,10 +5,7 @@ const href = Astro.currentLocale === "fr" ? "/fr/privacy/" : "/privacy/";
 ---
 
 <footer class="pb-24 pt-5 text-center print:hidden">
-  <a
-    href={href}
-    class="font-mono text-xs text-skin-muted underline hover:text-skin-hue"
-  >
+  <a href={href} class="text-xs text-skin-muted underline hover:text-skin-hue">
     {m.privacy_link()}
   </a>
 </footer>
