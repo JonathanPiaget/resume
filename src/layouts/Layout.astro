@@ -82,14 +82,7 @@ const person = {
     addressCountry: "CH",
   },
   // Same names and links as Experience.astro / Education.astro render.
-  worksFor: [
-    { "@type": "Organization", name: m.ido(), url: m.ido_url() },
-    {
-      "@type": "Organization",
-      name: m.lcba(),
-      url: "https://online.light-contact.ch/",
-    },
-  ],
+  worksFor: { "@type": "Organization", name: m.ido(), url: m.ido_url() },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Haute Ecole de Gestion Arc",
