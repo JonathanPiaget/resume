@@ -47,7 +47,7 @@ const certificates = [
 ---
 
 <Section className={Astro.props.className} title={m.education()}>
-  <ul class="space-y-4 py-3 print:space-y-0">
+  <ul class="space-y-4 py-3 print:space-y-2">
     {education.map(({ institution, startDate, endDate, area, url }) => {
       const startYear = new Date(startDate).getFullYear();
       const endYear =
@@ -97,8 +97,8 @@ const certificates = [
 
   {certificates.length > 0 && (
     <>
-      <h3>{m.certificates()}</h3>
-      <ul class="space-y-4 py-3 print:space-y-0">
+      <h3 class="print:text-lg">{m.certificates()}</h3>
+      <ul class="space-y-4 py-3 print:space-y-2">
         {certificates.map(({ name, date, issuer }) => {
           const certificateYear = new Date(date).getFullYear();
           return (
