@@ -21,17 +21,17 @@ import Publications from "@/components/sections/Publications.astro";
 ---
 
 <Layout title={m.page_title()}>
-  <main class="relative grid h-full max-w-7xl gap-12 p-8 md:min-h-screen md:grid-cols-6 md:p-16 xl:gap-24 print:!block print:!h-auto print:!min-h-0">
-    <div class="space-y-6 ease-in md:col-span-2 print:!block print:!space-y-4">
+  <main class="relative grid h-full max-w-7xl gap-12 p-8 md:min-h-screen md:grid-cols-6 md:p-16 xl:gap-24 print:!h-auto print:!min-h-0 print:grid-cols-6 print:gap-8 print:px-10 print:py-0">
+    <div class="space-y-6 ease-in md:col-span-2 print:col-span-2 print:!space-y-4">
       <Hero />
       <ThemeSwitch />
       <About />
       <Languages />
       <Interests />
     </div>
-    <div class="space-y-12 md:col-span-4 print:!block print:!space-y-6">
-      <Experience className="print:break-before-page" />
-      <Education className="print:break-before-page" />
+    <div class="space-y-12 md:col-span-4 print:col-span-4 print:!space-y-6">
+      <Experience />
+      <Education />
       <Publications />
       <Skills />
       <Projects className="print:hidden" />
@@ -51,7 +51,7 @@ import Publications from "@/components/sections/Publications.astro";
 
   @page {
     size: auto;
-    margin: 15mm 0mm 0mm 0mm;
+    margin: 12mm 0;
   }
   main {
     margin: auto;

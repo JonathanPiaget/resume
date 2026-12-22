@@ -178,3 +178,19 @@
     @apply mb-4;
   }
 }
+
+@media print {
+  html {
+    font-size: 13px;
+  }
+
+  ul,
+  li {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
